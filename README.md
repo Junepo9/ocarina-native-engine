@@ -6,7 +6,8 @@ This project is a native engine inspired by Ocarina of Time 3D. It does not incl
 
 ## Planned approach
 
-- Native engine (C/C++ or Godot), not an emulator.
+- Engine built from scratch in C/C++. No game engine middleware (such as Godot) will be used.
+- Native code, not an emulator.
 - First-run import of the user's own game files into a local cache.
 - No Nintendo assets are stored in this repository.
 
