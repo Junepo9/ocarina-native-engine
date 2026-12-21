@@ -1,0 +1,40 @@
+# Build directories
+/build/
+/build-*/
+/out/
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+
+# Binaries and libraries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+
+# IDE / editor files
+.vscode/
+.idea/
+.vs/
+*.swp
+*.swo
+*~
+
+# Local user-supplied game files and generated caches (never commit)
+/game_files/
+/roms/
+/cache/
+
+# OS files
+.DS_Store
+Thumbs.db
