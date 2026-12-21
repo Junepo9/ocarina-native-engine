@@ -1,6 +1,7 @@
 #include "core/engine.hpp"
 
 #include <SDL.h>
+#include <cmath>
 
 // Minimal game: a screen that cycles color over time, to prove
 // the core loop, events and rendering path work.
