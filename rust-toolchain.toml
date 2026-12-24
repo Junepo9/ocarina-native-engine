@@ -1,0 +1,6 @@
+[toolchain]
+# Pinned stable. 1.85.0 is a placeholder pin; bump deliberately, no MSRV promise.
+channel = "1.85.0"
+profile = "minimal"
+components = ["clippy", "rustfmt"]
+targets = ["aarch64-linux-android"]
