@@ -1,0 +1,28 @@
+# SPIKE (THROWAWAY): U9 capability probe crate.
+# Dependency versions are unverified until CI builds them.
+[package]
+name = "u9-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+name = "u9_probe"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "u9-probe"
+path = "src/main.rs"
+
+[dependencies]
+glow = "0.16"
+glutin = "0.32"
+glutin-winit = "0.5"
+raw-window-handle = "0.6"
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+winit = "0.30"
+
+[target.'cfg(target_os = "android")'.dependencies]
+winit = { version = "0.30", default-features = false, features = ["android-native-activity", "rwh_06"] }
+android-activity = { version = "0.6", features = ["native-activity"] }
