@@ -35,12 +35,12 @@ jobs:
           tool: cargo-ndk
 
       - name: Build probe shared library for arm64
-        env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
-        run: >
-          cargo ndk -t arm64-v8a
-          -o tools/spike/probe/android/src/main/jniLibs
-          build -p u9-probe --lib --release
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          echo "Using NDK at $ANDROID_NDK_HOME"
+          cargo ndk -t arm64-v8a \
+            -o tools/spike/probe/android/src/main/jniLibs \
+            build -p u9-probe --lib --release
 
       - uses: gradle/actions/setup-gradle@v4
         with:
