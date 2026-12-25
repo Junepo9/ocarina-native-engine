@@ -1,0 +1,23 @@
+// SPIKE (THROWAWAY): packages libu9_probe.so (built by cargo-ndk into src/main/jniLibs) as an APK.
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+android {
+    namespace 'dev.onengine.u9probe'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'dev.onengine.u9probe'
+        minSdk 29
+        targetSdk 29
+        versionCode 1
+        versionName '0.1'
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['src/main/jniLibs']
+        }
+    }
+}
