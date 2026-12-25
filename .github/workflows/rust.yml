@@ -1,0 +1,55 @@
+name: rust
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain (rust-toolchain.toml)
+        run: rustup show
+
+      - name: Build probe (desktop compile check)
+        run: cargo build -p u9-probe
+
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned toolchain (includes aarch64-linux-android)
+        run: rustup show
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-ndk
+
+      - name: Build probe shared library for arm64
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
+        run: >
+          cargo ndk -t arm64-v8a
+          -o tools/spike/probe/android/src/main/jniLibs
+          build -p u9-probe --lib --release
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Package APK
+        run: gradle -p tools/spike/probe/android assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: u9-probe-apk
+          path: tools/spike/probe/android/build/outputs/apk/debug/*.apk
